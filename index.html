@@ -2,8 +2,14 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https:; connect-src https://api.eulerstream.com wss://ws.eulerstream.com https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://api.eulerstream.com wss://ws.eulerstream.com https://generativelanguage.googleapis.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<meta name="theme-color" content="#0b2b38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Pertapa Puncak Awan Live</title>
 <meta name="claude:search" content="Lukisan manhua 2.5D yang hidup: seorang pertapa bersemadi di panggung batu melayang, dengan naga giok dan pedang bercahaya di belakangnya. Penonton mengetik QI, PEDANG, PETIR, NAGA, MURID atau TEROBOS untuk memicu efek dan menaikkan ranahnya, atau mengirim gift seperti Mawar, Parfum, Donat dan Galaksi. Halaman tersambung ke TikTok LIVE sehingga komentar, gift, follow dan tap-tap penonton memicu efeknya saat itu juga. Mirip gim idle xianxia interaktif.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -693,7 +699,8 @@ $('lf').addEventListener('submit',e=>{e.preventDefault();bunyi();catMusik();
   if(!$('user').value.trim()||!$('key').value.trim())return stat('Isi dua-duanya dulu');
   store('pertapa-user',$('user').value.trim());store('pertapa-key',$('key').value.trim());ambilGift();want=true;tries=0;if(!voice)$('voice').click();paint();paintLive();awake();connect()});
 
-document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('fs',!!document.fullscreenElement));
+const penuh=matchMedia('(display-mode: fullscreen)'),cekPenuh=()=>document.body.classList.toggle('fs',!!document.fullscreenElement||penuh.matches);
+document.addEventListener('fullscreenchange',cekPenuh);try{penuh.addEventListener('change',cekPenuh)}catch(e){}cekPenuh();
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({qi,L}));
 const start=d=>{if(d&&'L' in d){qi=d.qi;L=d.L;rank=L/3|0}paint()};
