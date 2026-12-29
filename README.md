@@ -17,9 +17,11 @@ Lucent, pertapa manhua 2.5D yang interaktif untuk TikTok LIVE. Semuanya ada di `
 
 ## Kegiatan naga dan Lucent
 
-Naga dan Lucent berganti kegiatan sendiri: makan persik, menyembur api, minum teh, mengejar mutiara, menulis aksara, membaca kitab, main suling, tidur, balapan pedang, mengintip kamera, dan melayang.
+Naga dan Lucent berganti kegiatan sendiri: makan persik, menyembur api, minum teh, mengejar mutiara, menulis aksara, membaca kitab, main suling, tidur, balapan pedang, mengintip kamera, melayang, dan menulis aksara Tiongkok.
 
 - Penonton bisa memicunya lewat komentar: `makan`, `sembur`, `suling`, `ngeteh`, `tidur`, `kitab`, `mutiara`, `melayang`, `intip`, `tulis`.
+- Aksara Tiongkok: naga menulis dengan api, terbang membentuk aksara, atau memuntahkan delapan aksara yang mengitari Lucent. Ada 14 aksara, urutan goresannya benar. Pemicunya `tulis` diikuti kata, misalnya `tulis sabar`, `tulis naga`, `tulis hoki`. Datanya di `const AKS`.
+- `nasihat` membuat Lucent membacakan pepatah Tiongkok kuno lengkap dengan aksara aslinya. Daftarnya di `const PEPATAH`.
 - **Coba aksi** memutar kegiatan satu per satu untuk dicek sebelum live.
 - **Ngobrol sendiri** menyalakan atau mematikan gumaman Lucent saat sepi. Kalimatnya ada di `const GUMAM` di dalam `index.html`.
 
