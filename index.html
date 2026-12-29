@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://api.eulerstream.com wss://ws.eulerstream.com https://generativelanguage.googleapis.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.eulerstream.com wss://ws.eulerstream.com https://generativelanguage.googleapis.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon-192.png">
@@ -660,22 +660,40 @@ const bunyi=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)
 document.addEventListener('visibilitychange',()=>{if(ac&&!document.hidden)ac.resume()});
 function boom(){if(!voice||!ac)return;const n=ac.currentTime,b=ac.createBuffer(1,ac.sampleRate*.9,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=420;g.gain.value=.7;s.connect(f).connect(g).connect(ac.destination);s.start(n)}
 let talking=false,lastFin=null,suaraNode=null,telinga=null,ttsOff=0,ttsGagal=0;
-const SUARA=[['Charon','Tenang dan dalam'],['Algenib','Serak berwibawa'],['Orus','Tegas'],['Sadaltager','Bijak']];
-SUARA.push(['hp','Suara HP saja, paling stabil']);
+const SUARA=[['Algieba','Pendekar, dalam dan tenang'],['robot','Suara bawaan HP (robot)']];
+// Kalimat yang sudah direkam ada di folder suara/, nama berkasnya sidik jari dari teksnya
+const DAFTAR=new Set('00dd9af2 013ac008 01747ac4 01fc0306 062971ee 0685bfa8 075a4154 07629cf0 096e63c7 09d602e9 0a0afeaf 0bf28ff1 0ca0d65c 0d51e909 0dca0f45 0ddf8867 0e7e5330 0e953ba2 0ea49d07 0ef379d6 0f1efa2f 0f40d916 10f05b2b 148ad136 18ab2af6 19b94458 1a1a271b 1a7ac90a 1bb1e6ef 1db1dfcd 1dde6329 1e249370 1fb5ad55 21b1f8e7 22622de2 248cc156 26966818 293e8fc8 2a262e6a 2b94364f 2ca05a2a 2dc9332a 2ef0afbd 2f457cfd 305f8544 31ad4416 339848db 35114f4b 3663e45f 383d2bbd 391483ee 3a46261f 3b7a943f 3c835cf9 3ea3a83f 3ff1ae88 40d35461 40f3415e 41552333 42a64981 44286403 44931569 458d93e0 4731ac9a 49975b48 4b6efc79 4f621822 4fc18a88 512e84c1 53c06005 54512f04 55f1182b 56594bf0 567d2b1f 58413528 5907c433 5a5a04b5 5af458d4 5b96c0c1 60ff739a 61f359bd 6399acbe 63a09fb2 64372159 649e26d5 67616c6c 684530cf 6bd7afca 6c434bc8 700a9099 71353b54 71a35a40 722b11de 72373fee 72795952 72fd550b 740f89a1 74306401 7612be30 7664bd7c 77d0bf98 79c0a5ed 7e1c06ee 814cb184 83d0bab1 862fa4c6 879b111f 88046ed6 88be272f 89f7edd7 8a8da821 8c3946c0 8e225ed2 8efad668 8f9aac73 9001aaf8 907a6bc6 917582e6 923b2be1 934d8ec5 951f2ef3 957811b7 981763fa 9a48fa07 a0ddf23e a2440849 a7127160 a942841b aa56d82c ad03eef9 adbe1390 aeafa899 af712a13 b8193ea9 b964a4ee b9f7add9 ba8010c6 baf1134d bb335268 bb775b15 bba8987c bbdd3593 bc6b7c97 c07d2a4a c109ffea c19afb3b c1c3ac25 c254e348 c2efece9 c3179f11 c4c49bcd c88a5cb3 c8ad432f caa8b933 d09f59df d451c9fb d4bf9318 d54a0596 d7057e85 d9c8f755 da2d478e db7a0fce dfdd4b46 e00ebc35 e06188dc e0d86ba1 e1a3cc05 e6be82a6 e99b1964 ea059609 ea73353b ea886bf6 eb182fb5 ec5471c8 ef870951 f0fd8408 f1b5312d f269b555 f41688ad f461d4c0 f55faf01 f8c50cec f948a1a1 fa27e55c fce71a79'.split(' '));
+const sidik=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),0x01000193)>>>0;return h.toString(16).padStart(8,'0')};
+const rekam=t=>DAFTAR.has(sidik(t)),robot=()=>$('timbre').value==='robot';
+const GAYA='Pendekar yang kalem dan lembut, suara dalam, hangat, tenang. Tempo bicara wajar';
+const PEMBUKA=['Dengarkan baik-baik.','Begini menurutku.','Hmm, pertanyaan yang bagus.','Baca pelan-pelan, ini untukmu.','Simak ini, lalu renungkan.','Ini jawabanku untukmu.','Aku pernah memikirkan hal itu juga.','Duduklah, akan kujawab.'];
+let bisu=false;const modelOff=[0,0],keras=new WeakMap();
+// Ruang suara: bas dihangatkan, desis dilembutkan, sedikit gema seperti di puncak gunung
+let ruang=null;
+function panggung(){if(ruang&&ruang.context===ac)return ruang;const f=(ty,fr,g,q)=>{const b=ac.createBiquadFilter();b.type=ty;b.frequency.value=fr;b.gain.value=g;if(q)b.Q.value=q;return b};
+  const m=ac.createGain(),c=ac.createDynamicsCompressor(),k=ac.createGain(),v=ac.createConvolver(),b=ac.createGain(),dl=ac.createDelay(.1),lp=ac.createBiquadFilter();c.threshold.value=-20;c.ratio.value=2.6;c.attack.value=.01;c.release.value=.22;k.gain.value=1.12;b.gain.value=.16;dl.delayTime.value=.026;lp.type='lowpass';lp.frequency.value=3200;
+  const n=ac.sampleRate*1.1|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let h=0;h<2;h++){const z=ir.getChannelData(h);for(let i=0;i<n;i++)z[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.4)}v.buffer=ir;
+  m.connect(f('lowshelf',170,3.2)).connect(f('peaking',3100,-1.8,.9)).connect(f('highshelf',7500,-2.5)).connect(c).connect(k).connect(ac.destination);c.connect(dl).connect(lp).connect(v).connect(b).connect(ac.destination);return ruang=m}
+function rataKeras(buf){if(keras.has(buf))return keras.get(buf);const z=buf.getChannelData(0);let a=0,n=0;for(let i=0;i<z.length;i+=5){const q=z[i];if(q>.01||q<-.01){a+=q*q;n++}}const g=Math.max(.4,Math.min(3,.115/Math.sqrt(a/(n||1)||1)));keras.set(buf,g);return g}
+async function pembuka(){return buatSuara(pick(PEMBUKA),true)}
 const TTS=['gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts'];let ti=0;
 // Simpanan kecil di HP ini untuk suara dan musik pilihan
 const lemari=(mode,f)=>new Promise(y=>{try{const o=indexedDB.open('lucent',1);o.onupgradeneeded=()=>o.result.createObjectStore('isi');o.onerror=()=>y(null);o.onsuccess=()=>{try{const t=o.result.transaction('isi',mode),q=f(t.objectStore('isi'));t.oncomplete=()=>{y(q.result===undefined?null:q.result);o.result.close()};t.onerror=t.onabort=()=>y(null)}catch(e){y(null)}}}catch(e){y(null)}});
 const ambil=k=>lemari('readonly',s=>s.get(k)),simpan=(k,v)=>lemari('readwrite',s=>s.put(v,k)),hapus=k=>lemari('readwrite',s=>s.delete(k));
 const kamus=new Map();
 async function buatSuara(t,tetap){
-  const key=$('ai').value.trim();if(!voice||!ac||!key||!t||$('timbre').value==='hp')return null;const nama=$('timbre').value,k='s|'+nama+'|'+t;
+  const key=$('ai').value.trim();if(!voice||!ac||!t||robot())return null;const nama='Algieba',ada=rekam(t);if(!ada&&!key)return null;const k='s2|'+nama+'|'+t;
   if(kamus.has(k))return kamus.get(k);
   const p=(async()=>{
+    if(ada)try{const q=await fetch('suara/'+sidik(t)+'.mp3',{cache:'force-cache'});if(q.ok){const b=await q.arrayBuffer();return await new Promise((y,n)=>ac.decodeAudioData(b,y,n))}}catch(e){}if(!key)return null;
     if(tetap){const b=await ambil(k);if(b)try{return await new Promise((y,n)=>ac.decodeAudioData(b.slice(0),y,n))}catch(e){}}
-    if(Date.now()<ttsOff)return null;ttsLast=Date.now();const c=new AbortController(),to=setTimeout(()=>c.abort(),9000);
+    if(Date.now()<ttsOff)return null;ttsLast=Date.now();if(Date.now()<modelOff[ti])ti=1-ti;const c=new AbortController(),to=setTimeout(()=>c.abort(),9000);
     try{const q=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+TTS[ti]+':generateContent',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},
-        body:JSON.stringify({contents:[{role:'user',parts:[{text:t,speech_metadata:{style:'pertapa pria dewasa yang bijak dan hangat, tenang, berwibawa, bahasa Indonesia santai dan alami'}}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{voice:nama}}}})});
-      if(!q.ok){if(q.status===404&&ti<TTS.length-1){ti++;clearTimeout(to);kamus.delete(k);return buatSuara(t,tetap)}ttsGagal++;ttsOff=Date.now()+(q.status===429?Math.min(18e5,6e4*2**Math.min(5,ttsGagal-1)):6e4);catat('suara','AI',q.status===429?'jatah suara AI habis, pakai suara HP dulu':'suara AI gagal '+q.status);return null}
+        body:JSON.stringify({contents:[{role:'user',parts:[{text:t,speech_metadata:{style:GAYA}}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{voice:nama}}}})});
+      if(!q.ok){const tx=await q.text().catch(()=>''),hari=/per.?day/i.test(tx);modelOff[ti]=Date.now()+(q.status===429&&!hari?6e4:q.status===429||q.status===404?6*36e5:12e4);
+        // Tiap model punya jatah harian sendiri, jadi yang satu habis masih bisa pakai yang lain
+        if([404,429].includes(q.status)&&Date.now()>modelOff[1-ti]){ti=1-ti;clearTimeout(to);kamus.delete(k);return buatSuara(t,tetap)}
+        ttsOff=Math.min(...modelOff.map(z=>Math.max(z,Date.now()+3e4)));catat('suara','AI',q.status===429?(hari?'jatah suara AI hari ini habis, jawaban ditampilkan sebagai teks':'terlalu cepat, istirahat sebentar'):'suara AI gagal '+q.status);return null}
       const d=await q.json(),pt=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).find(x=>x.inlineData||x.inline_data);if(!pt)return null;
       const z=atob((pt.inlineData||pt.inline_data).data),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);ttsGagal=0;
       if(tetap){simpan(k,a.buffer.slice(0));rekaman.add(k)}return await new Promise((y,n)=>ac.decodeAudioData(a.buffer,y,n))
@@ -686,13 +704,13 @@ function speak(t,done,buf){
   if(lastFin)lastFin();diam();let over=false;const est=Math.min(14000,900+t.length*62),fin=()=>{if(over)return;over=true;clearTimeout(to);if(lastFin===fin)lastFin=null;talking=false;telinga=null;done&&done()};lastFin=fin;
   talking=true;let to=setTimeout(fin,est+(voice?5000:0));
   if(!voice){clearTimeout(to);to=setTimeout(fin,est);return}
-  if(buf&&ac){const n=ac.createBufferSource(),g=ac.createGain(),an=ac.createAnalyser();an.fftSize=512;n.buffer=buf;g.gain.value=1.25;n.connect(an);an.connect(g).connect(ac.destination);clearTimeout(to);to=setTimeout(fin,buf.duration*1000+1500);n.onended=()=>setTimeout(fin,120);suaraNode=n;telinga=an;n.start();return}
-  if(!('speechSynthesis' in window)){clearTimeout(to);to=setTimeout(fin,est);return}
+  if(buf&&ac){const n=ac.createBufferSource(),g=ac.createGain(),an=ac.createAnalyser();an.fftSize=512;n.buffer=buf;g.gain.value=rataKeras(buf);bisu=false;n.connect(g).connect(an);an.connect(panggung());clearTimeout(to);to=setTimeout(fin,buf.duration*1000+1500);n.onended=()=>setTimeout(fin,120);suaraNode=n;telinga=an;n.start();return}
+  bisu=!robot();if(bisu||!('speechSynthesis' in window)){clearTimeout(to);to=setTimeout(fin,est);return}
   try{const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(q=>/^id/i.test(q.lang)),bagus=v.filter(q=>/network|online|natural|neural|wavenet/i.test(q.name)),p=bagus.length?bagus:v;u.lang='id-ID';if(p.length)u.voice=p.find(q=>/male|pria|ardi|idc|idd/i.test(q.name)&&!/female/i.test(q.name))||p[0];u.pitch=.88;u.rate=1.04;u.onend=()=>{clearTimeout(to);setTimeout(fin,150)};u.onerror=()=>{clearTimeout(to);to=setTimeout(fin,est)};window.ucap=u;speechSynthesis.speak(u)}catch(e){clearTimeout(to);to=setTimeout(fin,est)}
 }
 // Mulut mengikuti keras lemahnya suara
 let gelomb=null;function bukaMulut(){if(!telinga)return -1;gelomb=gelomb||new Uint8Array(telinga.fftSize);telinga.getByteTimeDomainData(gelomb);let m=0;for(let i=0;i<gelomb.length;i+=2){const v=(gelomb[i]-128)/128;m+=v*v}return Math.min(1,Math.sqrt(m/(gelomb.length/2))*6.5)}
-setInterval(()=>{if(talking&&!document.hidden)fx.talk=.35;},110);
+setInterval(()=>{if(talking&&!bisu&&!document.hidden)fx.talk=.35;},110);
 
 /* ===== Otak AI: Gemini, dipanggil langsung dari HP ini ===== */
 const MODEL=['gemini-3.1-flash-lite','gemini-3.8-flash'];
@@ -905,8 +923,8 @@ AKS_URUT.forEach(c=>GUMAM[c]=[AKS[c].s]);
 let gumam=true,selesaiG=Date.now(),jedaG=5e3,sibukG=false,mintaG=0,ttsLast=0,stokG=[];const baruG=[],rekaman=new Set();
 try{gumam=localStorage.getItem('pertapa-gumam')!=='0'}catch(e){}
 lemari('readonly',s=>s.getAllKeys()).then(k=>(k||[]).forEach(q=>rekaman.add(q)));
-const punya=a=>rekaman.has('s|'+$('timbre').value+'|'+a),adaAI=()=>!!(voice&&ac&&$('ai').value.trim()&&$('timbre').value!=='hp');
-const bebasRekam=(g=12e3)=>Date.now()>ttsOff&&Date.now()-ttsLast>g;
+const punya=a=>rekam(a)||rekaman.has('s2|Algieba|'+a),adaAI=()=>!!(voice&&ac&&!robot());
+const bebasRekam=(g=12e3)=>!!$('ai').value.trim()&&Date.now()>ttsOff&&Date.now()-ttsLast>g;
 const bolehG=paksa=>gumam&&!busy&&!queue.length&&!thinking&&!document.hidden&&!(fx.up>0||fx.haki>0||fx.dragon>0)&&(online||paksa||document.body.classList.contains('clean'));
 // Pepatah diambil dari tumpukan yang sudah dikocok. Satu pepatah baru terulang setelah semua pepatah lain terucap
 const ingatG=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(v))}catch(e){return []}};
@@ -942,7 +960,7 @@ setInterval(()=>{
   if(!siapG)siapG={a:pilihG(),p:null};if(!siapG.a){siapG=null;return}
   if(!siapG.p&&adaAI()&&!thinking&&(punya(siapG.a)||bebasRekam()))siapG.p=buatSuara(siapG.a,tetapkah(siapG.a));
   const lama=Date.now()-selesaiG;if(lama<jedaG||!bolehG()||(world&&world.sibuk&&world.sibuk()))return;
-  if(!siapG.p&&adaAI()&&Date.now()>ttsOff&&lama<jedaG+12e3)return; // tunggu giliran rekam supaya suaranya tidak gonta-ganti
+  if(!siapG.p&&adaAI()){if(!bebasRekam(0)||lama>jedaG+12e3)siapG=null;return} // tunggu giliran rekam supaya suaranya tidak gonta-ganti
   const g=siapG;siapG=null;bergumam('',false,g)},500);
 // Kalimat baru dari AI, diminta sekaligus delapan supaya hemat jatah
 async function isiStok(){
@@ -952,7 +970,6 @@ async function isiStok(){
     const d=await res.json(),a=((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||'').join('\n');
     stokG.push(...a.split('\n').map(q=>q.replace(/^\s*(\d+[.)]|[-*])\s*/,'').replace(PIC,'').replace(/[*_#`"]/g,'').trim()).filter(q=>q.length>7&&q.length<130&&!rude.test(q)&&!baruG.includes(q)).slice(0,8));
   }catch(e){}}
-setInterval(isiStok,5000);
 const tulisAks=(n,t)=>{const c=AKS_URUT.find(q=>AKS[q].k.test(t.replace(/^tulis/i,''))||t.includes(q))||pick(AKS_URUT);world&&world.aksi&&world.aksi(pick(['goresan','kumpul']),0,c);gain(8);return AKS[c].s};
 const nasihat=()=>{const b=bijakBaru();world&&world.aksi&&world.aksi(pick(['goresan','kumpul']),0,b[2]);gain(6);catatBaru(b[1]);return b[1]};
 const aksi=n=>()=>{world&&world.aksi&&world.aksi(n);gain(6);return pick(GUMAM[n]||GUMAM.lagu)};
@@ -1034,7 +1051,7 @@ function give(cmd,who,cnt=1,label='',img=''){
 let busy=false,queue=[],n=0,online=false,gm=true;
 const LABEL={WebcastChatMessage:'komentar',WebcastGiftMessage:'gift',WebcastLikeMessage:'tap',WebcastSocialMessage:'follow/share',WebcastMemberMessage:'masuk'},hitung={},catatan=[];
 function catat(jenis,n,isi){catatan.unshift(new Date().toTimeString().slice(0,8)+'  '+jenis+'  '+(n||'')+(isi?': '+String(isi).slice(0,90):''));if(catatan.length>40)catatan.pop();if($('log').open)gambarCatatan()}
-function gambarCatatan(){$('logh').textContent='Masuk: '+(Object.entries(hitung).map(q=>q[0]+' '+q[1]).join(', ')||'belum ada')+' | AI: '+(!$('ai').value.trim()?'kode kosong':Date.now()<aiOff?'istirahat':'siap')+' | Suara AI: '+(!voice?'suara mati':!$('ai').value.trim()?'butuh kode AI':Date.now()<ttsOff?'istirahat':'siap');$('logi').textContent=catatan.join('\n')||'Belum ada kejadian'}
+function gambarCatatan(){$('logh').textContent='Masuk: '+(Object.entries(hitung).map(q=>q[0]+' '+q[1]).join(', ')||'belum ada')+' | AI: '+(!$('ai').value.trim()?'kode kosong':Date.now()<aiOff?'istirahat':'siap')+' | Suara: '+(!voice?'mati':robot()?'bawaan HP':'pendekar, '+DAFTAR.size+' kalimat')+' | Suara jawaban AI: '+(!$('ai').value.trim()?'butuh kode AI':Date.now()<ttsOff?'jatah habis, pakai teks':'siap');$('logi').textContent=catatan.join('\n')||'Belum ada kejadian'}
 let kini=null,potong=false;
 function sela(){if(busy&&kini&&!kini.g&&!kini.f&&!thinking&&talking&&lastFin){potong=true;diam();lastFin()}}
 function next(){
@@ -1050,13 +1067,14 @@ function next(){
     if(!a){if(!c.siap)gain(5);a=c.n+', '+obrolan(c.t)}
     // Kalimat bawaan diucapkan tanpa nama, supaya rekamannya bisa dipakai ulang
     const ucap=ai?a:a.replace(c.n+', ','').replace(', '+c.n,'').replace(/Qi baru \d+ persen/,'Qi belum penuh').replace(/^[a-z]/,q=>q.toUpperCase());
-    const janji=ai?c.suara:buatSuara(ucap,true),buf=janji?await Promise.race([janji,new Promise(q=>setTimeout(()=>q(null),ai?4500:1500))]):null;
-    tulisJ(a);catat('jawab',c.n,(ai?'AI: ':'')+a+(buf?' [suara AI]':''));const min=(queue.length>2?900:2000)+a.length*24,t0=Date.now();
-    speak(ucap,()=>setTimeout(()=>{$('card').classList.add('off');setTimeout(()=>{busy=false;selesaiG=Date.now();next()},queue.length>2?150:400)},potong?150:Math.max(200,min-(Date.now()-t0))),buf);
+    const janji=ai?c.suara:buatSuara(ucap,true),buf=janji?await Promise.race([janji,new Promise(q=>setTimeout(()=>q(null),ai?4500:3000))]):null;
+    const teksSaja=!buf&&voice&&ac&&!robot(),bunyiB=teksSaja?await pembuka():buf;
+    tulisJ(a);catat('jawab',c.n,(ai?'AI: ':'')+a+(teksSaja?' [teks]':''));const min=teksSaja?1500+a.length*58:(queue.length>2?900:2000)+a.length*24,t0=Date.now();
+    speak(ucap,()=>setTimeout(()=>{$('card').classList.add('off');setTimeout(()=>{busy=false;selesaiG=Date.now();next()},queue.length>2?150:400)},potong?150:Math.max(200,min-(Date.now()-t0))),bunyiB);
   },250);
 }
 const TANYA=/\?|\b(apa|apakah|siapa|kenapa|knp|mengapa|gimana|gmn|bagaimana|kapan|dimana|di mana|berapa|bisa|boleh|tanya|nanya|jelasin|ceritain|mana|kasih|tips|menurut)\b/i;
-const perluAI=c=>{const k=c.t.replace(PIC,'').trim();return !c.g&&!c.f&&!c.j&&k.length>2&&(TANYA.test(k)||k.split(/\s+/).length>2||!rules.some(q=>q[0].test(c.t)))};
+const perluAI=c=>{const k=c.t.replace(PIC,'').trim(),w=k.split(/\s+/).length,o=obrol.some(q=>q[0].test(k));return !c.g&&!c.f&&!c.j&&k.length>2&&((TANYA.test(k)&&!(o&&w<4))||(w>2&&!o)||w>5)};
 function siapkan(c){if(!$('ai').value.trim()||Date.now()<aiOff||!perluAI(c))return;c.siap=askAI(c.t.replace(PIC,'').trim(),c.n);c.suara=c.siap.then(a=>a?buatSuara(a,false):null)}
 function send(t,who){if(rude.test(t)||rude.test(who)){$('note').textContent='Komentar dilewati karena ada kata kasar';return}if(queue.length<20){const c={t,n:who};siapkan(c);queue.push(c);selaG(c)}next()}
 
@@ -1067,7 +1085,7 @@ const drawMenu=()=>{$('side').innerHTML=gm?[0,1,2,3,5,4].map(i=>gifts[i]).map(g=
 $('gm').onclick=()=>{gm=!gm;try{localStorage.setItem('pertapa-gm',gm?'1':'0')}catch(e){}drawMenu()};
 try{gm=localStorage.getItem('pertapa-gm')!=='0'}catch(e){}
 drawMenu();
-$('voice').onclick=()=>{voice=!voice;bunyi();if(voice)speak('Salam, aku Lucent');else try{speechSynthesis.cancel()}catch(e){}paint()};
+$('voice').onclick=()=>{voice=!voice;bunyi();if(voice)buatSuara('Salam, aku Lucent',true).then(q=>{if(!busy)speak('Salam, aku Lucent',null,q)});else try{speechSynthesis.cancel()}catch(e){}paint()};
 const catGum=()=>$('gum').setAttribute('aria-pressed',gumam);catGum();
 $('gum').onclick=()=>{gumam=!gumam;try{localStorage.setItem('pertapa-gumam',gumam?'1':'0')}catch(e){}if(!gumam&&kini&&kini.m&&talking&&lastFin){potong=true;diam();lastFin()}catGum()};
 let urut=0;const NAMA={makan:'Makan persik',sembur:'Sembur api',teh:'Minum teh',mutiara:'Kejar mutiara',goresan:'Aksara goresan',kumpul:'Aksara cahaya',formasi:'Formasi aksara',kitab:'Baca kitab',suling:'Main suling',tidur:'Tidur',pedang:'Balap pedang',intip:'Intip kamera',layang:'Melayang'};
@@ -1154,9 +1172,9 @@ function connect(){
     const s=Math.min(30,5*++tries);stat((codes[e.code]||'Terputus')+', coba lagi '+s+' dtk');again=setTimeout(connect,1000*s)};
 }
 const paintLive=()=>{$('go').textContent=want?'Putuskan':'Sambungkan'};
-$('user').value=store('pertapa-user');$('key').value=store('pertapa-key');$('ai').value=store('pertapa-ai');$('tokoh').value=store('pertapa-nama');$('timbre').innerHTML=SUARA.map(q=>`<option value="${q[0]}">${q[1]}${q[0]==='hp'?'':' ('+q[0]+')'}</option>`).join('');{const v=store('pertapa-timbre');if(SUARA.some(q=>q[0]===v))$('timbre').value=v}
+$('user').value=store('pertapa-user');$('key').value=store('pertapa-key');$('ai').value=store('pertapa-ai');$('tokoh').value=store('pertapa-nama');$('timbre').innerHTML=SUARA.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('');{const v=store('pertapa-timbre');if(SUARA.some(q=>q[0]===v))$('timbre').value=v}
 $('timbre').addEventListener('change',()=>store('pertapa-timbre',$('timbre').value));
-$('cobaS').onclick=async()=>{const b=$('cobaS');if(!voice)$('voice').click();if(!$('ai').value.trim()){b.textContent='Isi kode AI dulu, yang terdengar suara HP';speak('Salam, aku Lucent. Perjalanan seribu li dimulai dari satu langkah.');return}b.textContent='Menyiapkan suara...';ttsOff=0;const t='Salam, aku Lucent. Perjalanan seribu li dimulai dari satu langkah.',q=await buatSuara(t,true);b.textContent=q?'Dengar lagi':'Suara AI belum bisa, cek Catatan live';speak(t,null,q)};
+$('cobaS').onclick=async()=>{const b=$('cobaS'),t='Salam, aku Lucent. Perjalanan seribu li dimulai dari satu langkah.';voice=true;bunyi();paint();b.textContent='Menyiapkan suara...';const q=await buatSuara(t,true);b.textContent=q||robot()?'Dengar lagi':'Suaranya belum termuat, cek internet';if(q||robot())speak(t,null,q)};
 $('lagu').addEventListener('change',async()=>{const f=$('lagu').files[0];if(!f)return;if(f.size>25e6){$('note').textContent='File musiknya terlalu besar, maksimal 25 MB';return}const b=await f.arrayBuffer();musik=true;bunyi();if(await pasangLagu(b.slice(0))){await simpan('lagu',b);$('note').textContent='Musik terpasang: '+f.name}else $('note').textContent='File itu tidak bisa diputar, coba mp3 lain';catMusik()});
 $('asli').onclick=async()=>{await hapus('lagu');if(lagu){try{lagu.stop()}catch(e){}lagu=null;gl2=null}$('lagu').value='';$('note').textContent='Kembali ke musik bawaan';atur()};hint();ambilGift();
 $('key').addEventListener('change',ambilGift);

@@ -11,7 +11,7 @@ Lucent, pertapa manhua 2.5D yang interaktif untuk TikTok LIVE. Semuanya ada di `
 
 ## Suara dan musik
 
-- **Suara Lucent**: suara AI Google memakai kode Gemini yang sama. Kalau jatah hariannya habis, halaman kembali memakai suara HP.
+- **Suara Lucent**: 185 kalimat sudah direkam dengan suara AI (Google, suara Algieba) dan disimpan di folder `suara/`, jadi tidak kena jatah harian. Nama berkasnya sidik jari dari teksnya, jadi kalimat yang diubah perlu direkam ulang. Jawaban AI yang dikarang langsung memakai suara yang sama lewat kode Gemini. Kalau jatah hariannya habis, jawabannya tampil sebagai teks dengan kalimat pembuka dari rekaman.
 - **Musik sendiri**: pilih file audio dari HP. File hanya tersimpan di HP itu.
 - **Catatan live**: daftar kejadian terakhir, dipakai saat mencari penyebab masalah. Kode tidak ikut tertulis.
 
